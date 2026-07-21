@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: finsight
+      POSTGRES_USER: finsight
+      POSTGRES_PASSWORD: devpassword
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  api:
+    build: ./apps/api
+    ports: ["8000:8000"]
+    depends_on: ["db"]
+    environment:
+      DATABASE_URL: postgresql://finsight:devpassword@db:5432/finsight
+
+volumes:
+  pgdata:
